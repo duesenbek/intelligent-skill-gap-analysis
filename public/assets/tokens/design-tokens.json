@@ -1,0 +1,37 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": {
+    "name": { "$value": "CareerLens", "$type": "string" }
+  },
+  "color": {
+    "canvas": { "$value": "#F8F9FB", "$type": "color", "$description": "Primary application neutral canvas (60%)" },
+    "surface": { "$value": "#FFFFFF", "$type": "color", "$description": "Primary flat structural container surface (30%)" },
+    "surfaceSubtle": { "$value": "#F1F3F6", "$type": "color", "$description": "Muted tonal inset for formulas and hover rows" },
+    "borderHairline": { "$value": "#E4E7EC", "$type": "color", "$description": "1px structural hairline divider" },
+    "borderStrong": { "$value": "#CBD5E1", "$type": "color", "$description": "Interactive input and focus boundary" },
+    "inkPrimary": { "$value": "#0F172A", "$type": "color", "$description": "Primary headline and table data ink" },
+    "inkSecondary": { "$value": "#475569", "$type": "color", "$description": "Body prose and descriptive copy" },
+    "inkMuted": { "$value": "#64748B", "$type": "color", "$description": "Secondary metadata and captions" },
+    "accentCobalt": { "$value": "#1D4ED8", "$type": "color", "$description": "Primary interactive action accent (10%)" },
+    "accentCobaltHover": { "$value": "#1E40AF", "$type": "color" },
+    "accentTint": { "$value": "#EFF4FF", "$type": "color" },
+    "semanticSatisfied": { "$value": "#15803D", "$type": "color", "$description": "Met benchmark requirement" },
+    "semanticModerate": { "$value": "#B45309", "$type": "color", "$description": "1-level skill deficit" },
+    "semanticCritical": { "$value": "#B91C1C", "$type": "color", "$description": "2+ level critical skill deficit" }
+  },
+  "typography": {
+    "fontDisplay": { "$value": "'Plus Jakarta Sans', system-ui, sans-serif", "$type": "fontFamily" },
+    "fontBody": { "$value": "'DM Sans', system-ui, sans-serif", "$type": "fontFamily" },
+    "fontMono": { "$value": "'JetBrains Mono', monospace", "$type": "fontFamily" }
+  },
+  "radius": {
+    "sm": { "$value": "4px", "$type": "dimension" },
+    "md": { "$value": "8px", "$type": "dimension" },
+    "lg": { "$value": "12px", "$type": "dimension" }
+  },
+  "spacing": {
+    "sidebarWidth": { "$value": "248px", "$type": "dimension" },
+    "containerMax": { "$value": "1160px", "$type": "dimension" },
+    "rowCompact": { "$value": "44px", "$type": "dimension" }
+  }
+}
