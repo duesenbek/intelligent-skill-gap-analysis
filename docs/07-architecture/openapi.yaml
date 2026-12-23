@@ -1,0 +1,1281 @@
+openapi: 3.1.0
+info:
+  title: CareerLens Backend REST API
+  version: 1.1.0
+  description: >
+    REST API specification for CareerLens (Task CL-15).
+    Covers authentication, versioned role profiles, skill-gap analysis persistence,
+    profile version diffs, non-persisted what-if simulations, longitudinal comparisons,
+    and Markdown roadmap export.
+  contact:
+    name: Bekzat Duisenbek (SE-2417)
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+    description: Relative API base path (same-origin reverse proxy or local gateway)
+security:
+  - BearerAuth: []
+
+tags:
+  - name: System
+    description: Service health and readiness checks
+  - name: Auth
+    description: User registration and JWT authentication
+  - name: Roles
+    description: Versioned benchmark role profiles and schema diffs
+  - name: Analyses
+    description: Skill-gap analysis persistence, simulation, longitudinal comparison, and export
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      operationId: getHealth
+      summary: Service health check
+      security: []
+      responses:
+        "200":
+          description: Service and database connectivity status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /api/v1/auth/register:
+    post:
+      tags: [Auth]
+      operationId: registerUser
+      summary: Register a new user account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      operationId: loginUser
+      summary: Authenticate with email and password and issue a Bearer JWT
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Authentication succeeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/roles:
+    get:
+      tags: [Roles]
+      operationId: listRoleProfiles
+      summary: List published role competency profiles
+      security: []
+      parameters:
+        - name: seniority
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/SeniorityLevel"
+        - name: slug
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        - name: include_archived
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: List of matching role profiles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoleProfileListResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/roles/{role_id}:
+    get:
+      tags: [Roles]
+      operationId: getRoleProfileById
+      summary: Get a specific role profile with requirements, provenance, and resources
+      security: []
+      parameters:
+        - name: role_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Role profile detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoleProfileDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/roles/{role_slug}/diff:
+    get:
+      tags: [Roles]
+      operationId: diffRoleProfileVersions
+      summary: Compare two versions of a role profile by slug
+      security: []
+      description: >
+        Returns added skills, removed skills, and requirement changes (target level,
+        importance weight, vacancy provenance, and estimated hours per level) between
+        from_version and to_version.
+      parameters:
+        - name: role_slug
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          example: junior-flutter-developer
+        - name: from_version
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+        - name: to_version
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 2
+      responses:
+        "200":
+          description: Structural diff between the two role profile versions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoleProfileDiffResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/analyses:
+    get:
+      tags: [Analyses]
+      operationId: listAnalysisSessions
+      summary: List persisted analysis sessions for the authenticated user
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: role_slug
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: Paginated list of user analysis sessions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisSessionListResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+    post:
+      tags: [Analyses]
+      operationId: createAnalysisSession
+      summary: Run and atomically persist a skill-gap analysis session
+      description: >
+        Validates ratings against a published role profile, computes gaps, priority
+        scores, topological roadmap ordering, optional weekly scheduling, and
+        calibration flags, then persists analysis_sessions, session_ratings, and
+        gap_results in a single database transaction.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAnalysisRequest"
+      responses:
+        "201":
+          description: Analysis session computed and persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisSessionDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/analyses/simulate:
+    post:
+      tags: [Analyses]
+      operationId: simulateAnalysis
+      summary: Run a non-persisted what-if skill-gap simulation
+      description: >
+        Recomputes gap results in memory without writing to the database. Supports
+        switching scoring_method (weighted_gap_v1, unweighted_gap_v1, evidence_adjusted_v1),
+        adjusting hours_per_week, or overriding 1 to 3 skill ratings against an existing
+        analysis session or an explicit role_profile_id payload.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulateAnalysisRequest"
+      responses:
+        "200":
+          description: Computed what-if simulation result (not persisted)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulateAnalysisResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/analyses/compare:
+    get:
+      tags: [Analyses]
+      operationId: compareAnalysisSessions
+      summary: Compare two persisted analysis sessions longitudinally
+      description: >
+        Computes readiness, study-hour, and per-skill gap deltas between base_id and
+        target_id owned by the authenticated user. Sets cross_version_warning to true
+        when the two sessions reference different versions of the same role slug.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: base_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: target_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Longitudinal delta between the two analysis sessions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisCompareResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/analyses/{analysis_id}:
+    get:
+      tags: [Analyses]
+      operationId: getAnalysisSessionById
+      summary: Retrieve a persisted analysis session and roadmap
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: analysis_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Full persisted analysis session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisSessionDetail"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /api/v1/analyses/{analysis_id}/export:
+    get:
+      tags: [Analyses]
+      operationId: exportAnalysisRoadmap
+      summary: Export a persisted analysis roadmap as a Markdown checklist
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: analysis_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: format
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [markdown]
+            default: markdown
+      responses:
+        "200":
+          description: Clean Markdown checklist of prioritized skills, prerequisites, weekly schedule, and curated links
+          headers:
+            Content-Disposition:
+              description: Suggested filename for download
+              schema:
+                type: string
+                example: attachment; filename="careerlens-roadmap.md"
+          content:
+            text/markdown:
+              schema:
+                type: string
+              example: |
+                # CareerLens Roadmap — Junior Flutter Developer (v1)
+                - Readiness: 52.0% | Study Budget: 10 hrs/week | Total: 28.0 hrs
+
+                ## Week 1
+                - [ ] **Dart Core & OOP** (Current: 2 -> Target: 4, Gap: 2, Priority: 1.900)
+                  - Rationale: Gap (2) x Weight (0.95) = 1.900; prerequisite for Async Dart.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: HS256/RS256 JWT issued by /api/v1/auth/login or /api/v1/auth/register.
+
+  responses:
+    BadRequest:
+      description: Malformed request or violated domain rule
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            code: BAD_REQUEST
+            message: from_version and to_version must be distinct.
+            request_id: 9b2c1a40-2d13-4f88-90b7-4e9f5d7b1e01
+            timestamp: "2026-12-23T12:00:00Z"
+    Unauthorized:
+      description: Missing, invalid, or expired Bearer JWT, or invalid credentials
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            code: UNAUTHORIZED
+            message: Invalid or expired authentication token.
+            request_id: 9b2c1a40-2d13-4f88-90b7-4e9f5d7b1e02
+            timestamp: "2026-12-23T12:00:00Z"
+    Forbidden:
+      description: Authenticated user does not own or lack permission for the requested resource
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            code: FORBIDDEN
+            message: You do not have access to this analysis session.
+            request_id: 9b2c1a40-2d13-4f88-90b7-4e9f5d7b1e03
+            timestamp: "2026-12-23T12:00:00Z"
+    NotFound:
+      description: Requested resource was not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            code: NOT_FOUND
+            message: Role profile not found.
+            request_id: 9b2c1a40-2d13-4f88-90b7-4e9f5d7b1e04
+            timestamp: "2026-12-23T12:00:00Z"
+    Conflict:
+      description: State conflict (duplicate email, draft/immutable profile violation, or duplicate skill rating)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            code: CONFLICT
+            message: An account with this email already exists.
+            request_id: 9b2c1a40-2d13-4f88-90b7-4e9f5d7b1e05
+            timestamp: "2026-12-23T12:00:00Z"
+    UnprocessableEntity:
+      description: Schema or field validation error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ValidationErrorResponse"
+          example:
+            code: VALIDATION_ERROR
+            message: Request validation failed.
+            request_id: 9b2c1a40-2d13-4f88-90b7-4e9f5d7b1e06
+            timestamp: "2026-12-23T12:00:00Z"
+            errors:
+              - loc: ["body", "ratings", 0, "current_level"]
+                msg: current_level must be null when is_unknown is true
+                type: value_error
+
+  schemas:
+    SeniorityLevel:
+      type: string
+      enum: [intern, junior, middle, senior]
+
+    ProfileStatus:
+      type: string
+      enum: [draft, published, archived]
+
+    ScoringMethod:
+      type: string
+      enum: [weighted_gap_v1, unweighted_gap_v1, evidence_adjusted_v1]
+
+    EvidenceType:
+      type: string
+      enum: [self_reported, evidence_linked, quiz_checked]
+
+    HealthResponse:
+      type: object
+      required: [status, database, version, timestamp]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        database:
+          type: string
+          enum: [connected, unreachable]
+        version:
+          type: string
+          example: 1.1.0
+        timestamp:
+          type: string
+          format: date-time
+
+    RegisterRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password, full_name]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 128
+        full_name:
+          type: string
+          minLength: 2
+          maxLength: 120
+
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+          minLength: 1
+
+    UserSummary:
+      type: object
+      required: [id, email, full_name, role, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        full_name:
+          type: string
+        role:
+          type: string
+          enum: [student, admin]
+        created_at:
+          type: string
+          format: date-time
+
+    AuthResponse:
+      type: object
+      required: [access_token, token_type, expires_in, user]
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          const: bearer
+        expires_in:
+          type: integer
+          description: Token lifetime in seconds
+          example: 3600
+        user:
+          $ref: "#/components/schemas/UserSummary"
+
+    RoleProfileSummary:
+      type: object
+      required: [id, slug, version, title, description, seniority, status, published_at, skill_count]
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+          example: junior-flutter-developer
+        version:
+          type: integer
+          minimum: 1
+        title:
+          type: string
+        description:
+          type: string
+        seniority:
+          $ref: "#/components/schemas/SeniorityLevel"
+        status:
+          $ref: "#/components/schemas/ProfileStatus"
+        published_at:
+          type: ["string", "null"]
+          format: date-time
+        skill_count:
+          type: integer
+          minimum: 0
+
+    RoleProfileListResponse:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/RoleProfileSummary"
+        total:
+          type: integer
+          minimum: 0
+
+    LearningResourceItem:
+      type: object
+      required: [id, title, url, resource_type, target_min_level, target_max_level, is_free]
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        url:
+          type: string
+          format: uri
+        resource_type:
+          type: string
+          enum: [documentation, course, book, article, project, video]
+        target_min_level:
+          type: integer
+          minimum: 1
+          maximum: 5
+        target_max_level:
+          type: integer
+          minimum: 1
+          maximum: 5
+        estimated_hours:
+          type: ["number", "null"]
+          exclusiveMinimum: 0
+        is_free:
+          type: boolean
+
+    RoleRequirementItem:
+      type: object
+      required:
+        - skill_id
+        - skill_slug
+        - skill_name
+        - category
+        - required_level
+        - importance_weight
+        - vacancy_sample_size
+        - vacancy_hit_count
+        - estimated_hours_per_level
+        - prerequisite_skill_ids
+        - learning_resources
+      properties:
+        skill_id:
+          type: string
+          format: uuid
+        skill_slug:
+          type: string
+        skill_name:
+          type: string
+        category:
+          type: string
+        required_level:
+          type: integer
+          minimum: 1
+          maximum: 5
+        importance_weight:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1
+        vacancy_sample_size:
+          type: integer
+          minimum: 1
+        vacancy_hit_count:
+          type: integer
+          minimum: 0
+        estimated_hours_per_level:
+          type: number
+          exclusiveMinimum: 0
+        prerequisite_skill_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        learning_resources:
+          type: array
+          items:
+            $ref: "#/components/schemas/LearningResourceItem"
+
+    RoleProfileDetail:
+      allOf:
+        - $ref: "#/components/schemas/RoleProfileSummary"
+        - type: object
+          required: [requirements]
+          properties:
+            requirements:
+              type: array
+              items:
+                $ref: "#/components/schemas/RoleRequirementItem"
+
+    RequirementChangeItem:
+      type: object
+      required:
+        - skill_id
+        - skill_slug
+        - skill_name
+        - from_required_level
+        - to_required_level
+        - from_importance_weight
+        - to_importance_weight
+        - from_vacancy_hit_count
+        - to_vacancy_hit_count
+        - from_vacancy_sample_size
+        - to_vacancy_sample_size
+        - from_estimated_hours_per_level
+        - to_estimated_hours_per_level
+      properties:
+        skill_id:
+          type: string
+          format: uuid
+        skill_slug:
+          type: string
+        skill_name:
+          type: string
+        from_required_level:
+          type: integer
+          minimum: 1
+          maximum: 5
+        to_required_level:
+          type: integer
+          minimum: 1
+          maximum: 5
+        from_importance_weight:
+          type: number
+        to_importance_weight:
+          type: number
+        from_vacancy_hit_count:
+          type: integer
+          minimum: 0
+        to_vacancy_hit_count:
+          type: integer
+          minimum: 0
+        from_vacancy_sample_size:
+          type: integer
+          minimum: 1
+        to_vacancy_sample_size:
+          type: integer
+          minimum: 1
+        from_estimated_hours_per_level:
+          type: number
+        to_estimated_hours_per_level:
+          type: number
+
+    RoleProfileDiffResponse:
+      type: object
+      required:
+        - role_slug
+        - from_version
+        - to_version
+        - added_skills
+        - removed_skills
+        - changed_requirements
+      properties:
+        role_slug:
+          type: string
+        from_version:
+          type: integer
+          minimum: 1
+        to_version:
+          type: integer
+          minimum: 1
+        added_skills:
+          type: array
+          items:
+            $ref: "#/components/schemas/RoleRequirementItem"
+        removed_skills:
+          type: array
+          items:
+            $ref: "#/components/schemas/RoleRequirementItem"
+        changed_requirements:
+          type: array
+          items:
+            $ref: "#/components/schemas/RequirementChangeItem"
+
+    SkillRatingInput:
+      type: object
+      additionalProperties: false
+      required: [skill_id, is_unknown]
+      description: >
+        When is_unknown is true, current_level MUST be null (unknown != level 1).
+        When is_unknown is false, current_level MUST be an integer in 1..5.
+        When evidence_type is evidence_linked, evidence_url MUST be a valid HTTP(S) URL.
+      properties:
+        skill_id:
+          type: string
+          format: uuid
+        current_level:
+          type: ["integer", "null"]
+          minimum: 1
+          maximum: 5
+        is_unknown:
+          type: boolean
+          default: false
+        evidence_type:
+          $ref: "#/components/schemas/EvidenceType"
+        evidence_url:
+          type: ["string", "null"]
+          format: uri
+        quiz_attempt_id:
+          type: ["string", "null"]
+          format: uuid
+
+    CreateAnalysisRequest:
+      type: object
+      additionalProperties: false
+      required: [role_profile_id, ratings]
+      properties:
+        role_profile_id:
+          type: string
+          format: uuid
+        scoring_method:
+          $ref: "#/components/schemas/ScoringMethod"
+        hours_per_week:
+          type: ["number", "null"]
+          minimum: 1.0
+          maximum: 80.0
+          description: Optional weekly study budget for roadmap week assignment.
+        ratings:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/SkillRatingInput"
+
+    GapResultItem:
+      type: object
+      required:
+        - skill_id
+        - skill_slug
+        - skill_name
+        - required_level
+        - effective_current_level
+        - is_unknown
+        - evidence_type
+        - gap_value
+        - priority_score
+        - roadmap_order
+        - estimated_hours
+        - scheduled_week
+        - calibration_flag
+        - rationale
+        - prerequisite_skill_ids
+      properties:
+        skill_id:
+          type: string
+          format: uuid
+        skill_slug:
+          type: string
+        skill_name:
+          type: string
+        required_level:
+          type: integer
+          minimum: 1
+          maximum: 5
+        effective_current_level:
+          type: integer
+          minimum: 0
+          maximum: 5
+        is_unknown:
+          type: boolean
+        evidence_type:
+          $ref: "#/components/schemas/EvidenceType"
+        evidence_url:
+          type: ["string", "null"]
+          format: uri
+        gap_value:
+          type: integer
+          minimum: 0
+          maximum: 5
+        priority_score:
+          type: number
+          minimum: 0
+        roadmap_order:
+          type: integer
+          minimum: 1
+        estimated_hours:
+          type: number
+          minimum: 0
+        scheduled_week:
+          type: ["integer", "null"]
+          minimum: 1
+        calibration_flag:
+          type: boolean
+          description: True when self-reported level exceeds quiz-verified level by >= 2.
+        rationale:
+          type: string
+        prerequisite_skill_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+
+    AnalysisSessionSummary:
+      type: object
+      required:
+        - id
+        - role_profile_id
+        - role_slug
+        - role_version
+        - role_title
+        - scoring_method
+        - hours_per_week
+        - readiness_score
+        - total_estimated_hours
+        - critical_gap_count
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        role_profile_id:
+          type: string
+          format: uuid
+        role_slug:
+          type: string
+        role_version:
+          type: integer
+          minimum: 1
+        role_title:
+          type: string
+        scoring_method:
+          $ref: "#/components/schemas/ScoringMethod"
+        hours_per_week:
+          type: ["number", "null"]
+        readiness_score:
+          type: number
+          minimum: 0
+          maximum: 100
+        total_estimated_hours:
+          type: number
+          minimum: 0
+        critical_gap_count:
+          type: integer
+          minimum: 0
+        created_at:
+          type: string
+          format: date-time
+
+    AnalysisSessionListResponse:
+      type: object
+      required: [items, total, limit, offset]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnalysisSessionSummary"
+        total:
+          type: integer
+          minimum: 0
+        limit:
+          type: integer
+        offset:
+          type: integer
+
+    AnalysisSessionDetail:
+      allOf:
+        - $ref: "#/components/schemas/AnalysisSessionSummary"
+        - type: object
+          required: [gaps]
+          properties:
+            gaps:
+              type: array
+              items:
+                $ref: "#/components/schemas/GapResultItem"
+
+    SimulateAnalysisRequest:
+      type: object
+      additionalProperties: false
+      description: >
+        Provide base_analysis_id to simulate changes against a persisted session
+        (switching scoring_method, hours_per_week, and/or 1-3 rating_overrides),
+        or omit base_analysis_id and supply role_profile_id with a full ratings array.
+      properties:
+        base_analysis_id:
+          type: ["string", "null"]
+          format: uuid
+        role_profile_id:
+          type: ["string", "null"]
+          format: uuid
+        scoring_method:
+          $ref: "#/components/schemas/ScoringMethod"
+        hours_per_week:
+          type: ["number", "null"]
+          minimum: 1.0
+          maximum: 80.0
+        rating_overrides:
+          type: array
+          minItems: 1
+          maxItems: 3
+          description: Override 1 to 3 skill ratings from base_analysis_id.
+          items:
+            $ref: "#/components/schemas/SkillRatingInput"
+        ratings:
+          type: array
+          minItems: 1
+          description: Full rating set when simulating without base_analysis_id.
+          items:
+            $ref: "#/components/schemas/SkillRatingInput"
+      oneOf:
+        - required: [base_analysis_id]
+        - required: [role_profile_id, ratings]
+
+    SimulationDeltaSummary:
+      type: object
+      required: [readiness_delta, estimated_hours_delta, rank_changes]
+      properties:
+        readiness_delta:
+          type: number
+        estimated_hours_delta:
+          type: number
+        rank_changes:
+          type: array
+          items:
+            type: object
+            required: [skill_id, skill_slug, base_order, simulated_order]
+            properties:
+              skill_id:
+                type: string
+                format: uuid
+              skill_slug:
+                type: string
+              base_order:
+                type: integer
+              simulated_order:
+                type: integer
+
+    SimulateAnalysisResponse:
+      type: object
+      required:
+        - persisted
+        - role_profile_id
+        - scoring_method
+        - hours_per_week
+        - readiness_score
+        - total_estimated_hours
+        - gaps
+      properties:
+        persisted:
+          type: boolean
+          const: false
+        base_analysis_id:
+          type: ["string", "null"]
+          format: uuid
+        role_profile_id:
+          type: string
+          format: uuid
+        scoring_method:
+          $ref: "#/components/schemas/ScoringMethod"
+        hours_per_week:
+          type: ["number", "null"]
+        readiness_score:
+          type: number
+          minimum: 0
+          maximum: 100
+        total_estimated_hours:
+          type: number
+          minimum: 0
+        gaps:
+          type: array
+          items:
+            $ref: "#/components/schemas/GapResultItem"
+        delta_from_base:
+          oneOf:
+            - $ref: "#/components/schemas/SimulationDeltaSummary"
+            - type: "null"
+
+    SkillComparisonDelta:
+      type: object
+      required:
+        - skill_id
+        - skill_slug
+        - skill_name
+        - base_effective_level
+        - target_effective_level
+        - base_gap
+        - target_gap
+        - gap_delta
+        - priority_delta
+      properties:
+        skill_id:
+          type: string
+          format: uuid
+        skill_slug:
+          type: string
+        skill_name:
+          type: string
+        base_effective_level:
+          type: ["integer", "null"]
+          minimum: 0
+          maximum: 5
+        target_effective_level:
+          type: ["integer", "null"]
+          minimum: 0
+          maximum: 5
+        base_gap:
+          type: ["integer", "null"]
+          minimum: 0
+          maximum: 5
+        target_gap:
+          type: ["integer", "null"]
+          minimum: 0
+          maximum: 5
+        gap_delta:
+          type: ["integer", "null"]
+          description: target_gap - base_gap (negative means improvement).
+        priority_delta:
+          type: ["number", "null"]
+
+    AnalysisCompareResponse:
+      type: object
+      required:
+        - base_session_id
+        - target_session_id
+        - role_slug
+        - base_role_version
+        - target_role_version
+        - cross_version_warning
+        - warning_message
+        - readiness_delta
+        - estimated_hours_delta
+        - resolved_skill_ids
+        - new_gap_skill_ids
+        - skill_deltas
+      properties:
+        base_session_id:
+          type: string
+          format: uuid
+        target_session_id:
+          type: string
+          format: uuid
+        role_slug:
+          type: string
+        base_role_version:
+          type: integer
+          minimum: 1
+        target_role_version:
+          type: integer
+          minimum: 1
+        cross_version_warning:
+          type: boolean
+          description: True when base and target sessions evaluated different role profile versions.
+        warning_message:
+          type: ["string", "null"]
+        readiness_delta:
+          type: number
+        estimated_hours_delta:
+          type: number
+        resolved_skill_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        new_gap_skill_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        skill_deltas:
+          type: array
+          items:
+            $ref: "#/components/schemas/SkillComparisonDelta"
+
+    ErrorResponse:
+      type: object
+      required: [code, message, request_id, timestamp]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+        details:
+          type: ["object", "null"]
+          additionalProperties: true
+
+    ValidationErrorItem:
+      type: object
+      required: [loc, msg, type]
+      properties:
+        loc:
+          type: array
+          items:
+            oneOf:
+              - type: string
+              - type: integer
+        msg:
+          type: string
+        type:
+          type: string
+
+    ValidationErrorResponse:
+      type: object
+      required: [code, message, request_id, timestamp, errors]
+      properties:
+        code:
+          type: string
+          const: VALIDATION_ERROR
+        message:
+          type: string
+        request_id:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationErrorItem"
