@@ -13,7 +13,6 @@ import { RoleSelectionView } from './components/RoleSelectionView';
 import { SkillMatrixView } from './components/SkillMatrixView';
 import { GapAuditView } from './components/GapAuditView';
 import { RoadmapView } from './components/RoadmapView';
-import { AssetKitView } from './components/AssetKitView';
 
 export function App() {
   const [activeSection, setActiveSection] = useState<WorkspaceSection>('roles');
@@ -82,15 +81,6 @@ export function App() {
     );
   };
 
-  const handleDownloadTokens = () => {
-    const link = document.createElement('a');
-    link.href = '/assets/tokens/design-tokens.json';
-    link.download = 'careerlens-design-tokens.json';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  };
-
   const handleTopBarPrimaryAction = () => {
     switch (activeSection) {
       case 'roles':
@@ -104,9 +94,6 @@ export function App() {
         break;
       case 'roadmap':
         handleDownloadMarkdown();
-        break;
-      case 'assets':
-        handleDownloadTokens();
         break;
     }
   };
@@ -171,8 +158,6 @@ export function App() {
               onDownloadMarkdown={handleDownloadMarkdown}
             />
           )}
-
-          {activeSection === 'assets' && <AssetKitView />}
         </main>
       </div>
     </div>

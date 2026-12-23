@@ -4,7 +4,6 @@ import {
   type AnalysisResult,
   type ComputedGapItem,
 } from '../domain/analysisEngine';
-import { STUDIO_ASSETS } from '../domain/assetCatalog';
 import {
   ArrowLeftIcon,
   CheckIcon,
@@ -25,8 +24,6 @@ export function RoadmapView({
   onDownloadMarkdown,
 }: RoadmapViewProps) {
   const [copied, setCopied] = useState(false);
-
-  const roadmapHero = STUDIO_ASSETS.find((a) => a.id === 'roadmap-tracks')!;
 
   const handleCopyMarkdown = async () => {
     const markdown = exportRoadmapMarkdown(analysis);
@@ -51,34 +48,23 @@ export function RoadmapView({
 
   return (
     <div className="space-y-8">
-      <section className="overflow-hidden rounded-lg border border-[#E4E7EC] bg-white grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F172A]">
-              Sequenced study roadmap
-            </h1>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#475569]">
-              Topologically ordered for {analysis.role.title} so foundational prerequisites are
-              completed before dependent architectural skills.
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E4E7EC] pt-4 text-xs font-mono text-[#475569] tabular-nums">
-            <span>{analysis.roadmap.length} milestones</span>
-            <span>{analysis.totalEstimatedHours.toFixed(0)}h total effort</span>
-            <span>
-              {analysis.totalScheduledWeeks} weeks at {analysis.hoursPerWeek ?? 10}h/wk
-            </span>
-          </div>
+      <section className="rounded-lg border border-[#E4E7EC] bg-white p-6 sm:p-8">
+        <div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F172A]">
+            Sequenced study roadmap
+          </h1>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#475569]">
+            Topologically ordered for {analysis.role.title} so foundational prerequisites are
+            completed before dependent skills.
+          </p>
         </div>
 
-        <div className="lg:col-span-5 relative min-h-[180px] border-t lg:border-t-0 lg:border-l border-[#E4E7EC] bg-[#F1F3F6]">
-          <img
-            src={roadmapHero.src}
-            alt={roadmapHero.name}
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
-          />
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E4E7EC] pt-4 text-xs font-mono text-[#475569] tabular-nums">
+          <span>{analysis.roadmap.length} milestones</span>
+          <span>{analysis.totalEstimatedHours.toFixed(0)}h total effort</span>
+          <span>
+            {analysis.totalScheduledWeeks} weeks at {analysis.hoursPerWeek ?? 10}h/wk
+          </span>
         </div>
       </section>
 

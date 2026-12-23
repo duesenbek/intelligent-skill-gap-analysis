@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { RoleProfile, RoleSlug } from '../domain/roles';
-import { STUDIO_ASSETS } from '../domain/assetCatalog';
 import { ArrowRightIcon, CheckIcon, SearchIcon } from './Icons';
 
 interface RoleSelectionViewProps {
@@ -26,9 +25,6 @@ export function RoleSelectionView({
     const inSkill = role.skills.some((s) => s.name.toLowerCase().includes(trimmed));
     return inTitle || inSummary || inSkill;
   });
-
-  const blocksArt = STUDIO_ASSETS.find((a) => a.id === 'skill-blocks')!;
-  const dialArt = STUDIO_ASSETS.find((a) => a.id === 'calibration-dial')!;
 
   return (
     <div className="space-y-8">
@@ -79,8 +75,6 @@ export function RoleSelectionView({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 items-stretch">
           {filteredRoles.map((role) => {
             const isSelected = role.slug === selectedSlug;
-            const visual =
-              role.slug === 'junior-flutter-developer' ? blocksArt : dialArt;
             const totalBaseHours = role.skills.reduce(
               (acc, s) => acc + s.estimatedHoursPerLevel,
               0
@@ -95,17 +89,7 @@ export function RoleSelectionView({
                     : 'border-[#E4E7EC] hover:border-[#CBD5E1]'
                 }`}
               >
-                <div>
-                  <div className="relative h-44 w-full overflow-hidden border-b border-[#E4E7EC] bg-[#F1F3F6]">
-                    <img
-                      src={visual.src}
-                      alt={visual.name}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-
-                  <div className="p-6">
+                <div className="p-6">
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <h2 className="font-display text-lg font-bold tracking-[-0.015em] text-[#0F172A]">
@@ -145,7 +129,6 @@ export function RoleSelectionView({
                       </p>
                     </div>
                   </div>
-                </div>
 
                 <div className="flex items-center justify-between border-t border-[#E4E7EC] bg-[#F8F9FB] px-6 py-4">
                   <span className="font-mono text-xs text-[#64748B] tabular-nums">

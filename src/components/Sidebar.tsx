@@ -1,6 +1,6 @@
 import { BrandMarkIcon, CloseIcon } from './Icons';
 
-export type WorkspaceSection = 'roles' | 'skills' | 'audit' | 'roadmap' | 'assets';
+export type WorkspaceSection = 'roles' | 'skills' | 'audit' | 'roadmap';
 
 interface SidebarProps {
   activeSection: WorkspaceSection;
@@ -94,25 +94,6 @@ export function Sidebar({
               );
             })}
           </ul>
-
-          <div className="my-6 border-t border-[#E4E7EC]" />
-
-          <p className="px-2.5 mb-2 text-xs font-medium text-[#64748B]">
-            Production assets
-          </p>
-          <button
-            type="button"
-            onClick={() => handleNav('assets')}
-            aria-current={activeSection === 'assets' ? 'page' : undefined}
-            className={`flex w-full items-center justify-between rounded-md px-2.5 py-2.5 text-sm transition-colors duration-150 whitespace-nowrap ${
-              activeSection === 'assets'
-                ? 'bg-[#EFF4FF] text-[#1D4ED8] font-semibold'
-                : 'text-[#334155] hover:bg-[#F1F3F6] hover:text-[#0F172A] font-medium'
-            }`}
-          >
-            <span>Brand &amp; Asset Kit</span>
-            <span className="font-mono text-xs text-[#64748B] tabular-nums">SVG / JSON</span>
-          </button>
         </nav>
       </div>
 
