@@ -4,7 +4,7 @@
 **Date:** October 2026  
 **Status:** Complete Proposal  
 **Lead Author:** Bekzat Duisenbek (Technical Coordination, Backend & Architecture)  
-**Co-Authors:** Kuanysh Assaubayev (Data Analysis & ML), Asylbek Agabekuly (Frontend & UX)  
+**Co-Authors:** Kuanysh Asaubaev (Data Analysis & ML), Asylbek Agabekuly (Frontend & UX)  
 **Academic Supervisor:** Praveen Kumar (School of Software Engineering, Astana IT University)  
 
 ---
@@ -102,8 +102,8 @@ To realize this aim, the team will achieve the following research and engineerin
 ### 6.1 In-Scope (Minimum Viable Product — MVP)
 - **Target Role Selection:** Support for core software engineering specializations (Backend Engineer, Frontend Engineer, Full-Stack Developer, Data Analyst/Engineer).
 - **Multi-Modal Profile Input:**  
-  - Interactive structured self-assessment questionnaire.
-  - Plain-text resume upload and keyword extraction.
+  - Interactive structured self-assessment questionnaire (1–5 scale with explicit unknown handling).
+  - *(Note — aligned with `docs/06-requirements-specification.md` and `docs/07-architecture/README.md`: plain-text resume upload and keyword extraction are deferred out of the initial MVP pending supervisor confirmation.)*
 - **Competency Gap Analyzer:**  
   - Direct comparison of user capabilities against benchmark role requirements.
   - Classification into **Missing (Critical)**, **Developing (Moderate)**, and **Proficient (Met)**.
@@ -118,7 +118,8 @@ To realize this aim, the team will achieve the following research and engineerin
 ### 6.2 Out-of-Scope (Explicit MVP Exclusions)
 - **Universal Industry Coverage:** The MVP will intentionally focus exclusively on software engineering and data science roles, excluding non-IT professions.
 - **Direct Employment or Hiring Guarantees:** CareerLens is an educational guidance and advisory tool, not an employment agency or automated job placement portal.
-- **Full Automated Live Web Scraping at Scale:** To prevent IP blocking and legal compliance issues, the MVP will utilize curated and periodically synchronized vacancy datasets rather than unbounded live web scrapers.
+- **Full Automated Live Web Scraping & Job-Board API Integration:** To avoid legal, rate-limit, and scope issues, the MVP uses a curated, periodically reviewed sample of vacancies rather than live scrapers or external job-board APIs.
+- **Automated Resume Parsing (Initial MVP):** Excluded from the initial MVP unless separately approved by the supervisor and team.
 - **Native Mobile Applications:** Desktop and tablet-optimized responsive web interfaces will be prioritized over native iOS/Android development.
 - **Automated Code Proctoring:** The system will not include live IDE sandboxes or automated coding assessments in the initial phase.
 
@@ -168,7 +169,7 @@ The project is developed by a balanced three-person engineering team, with clear
          ┌────────────────────────────┼────────────────────────────┐
          │                            │                            │
 ┌────────┴─────────────┐   ┌──────────┴───────────┐   ┌────────────┴───────────┐
-│  Bekzat Duisenbek    │   │  Kuanysh Assaubayev  │   │   Asylbek Agabekuly    │
+│  Bekzat Duisenbek    │   │   Kuanysh Asaubaev    │   │   Asylbek Agabekuly    │
 │  Lead Backend / Arch │   │  ML & Data Analysis  │   │   Frontend / UX / UI   │
 │       SE-2417        │   │       SE-2409        │   │        SE-2422         │
 └──────────────────────┘   └──────────────────────┘   └────────────────────────┘
@@ -183,7 +184,7 @@ The project is developed by a balanced three-person engineering team, with clear
    - Interface contracts between the analytical service and frontend application.
    - DevOps: repository governance, CI/CD pipeline, and containerization.
 
-2. **Kuanysh Assaubayev (Group SE-2409) — Data Analysis & Machine Learning:**
+2. **Kuanysh Asaubaev (Group SE-2409) — Data Analysis & Machine Learning:**
    - Vacancy dataset acquisition, cleaning, preprocessing, and exploratory data analysis.
    - Skill taxonomy formulation, entity extraction, and normalization algorithms.
    - Design and implementation of the skill gap calculation and weighting algorithm.

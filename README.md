@@ -69,21 +69,22 @@ These are intended outcomes; their implementation and evaluation will be documen
 
 ### Planned MVP Features
 
-- Selection of a target professional role.
-- Input and assessment of the user's current skills.
-- Comparison of user skills against a defined competency profile.
-- Identification and prioritization of skill gaps.
-- Generation of a personalized development roadmap.
-- Presentation of results through a clear web interface.
-- Testing of the analysis and recommendation process.
+- Selection of a target professional role (initial benchmark set: **Junior Backend Developer** and **Junior Flutter Developer**).
+- Self-assessment of current skills on a 1–5 rubric (with explicit handling of unanswered skills).
+- Comparison of user skills against a versioned competency profile.
+- Deterministic weighted skill-gap calculation and prioritization.
+- Generation of an ordered, explainable development roadmap.
+- Presentation of results through a responsive web interface.
+- Automated unit, integration, and acceptance testing of the analysis and API.
 
 ### Outside the Initial Scope
 
 Unless the requirements analysis justifies otherwise, the initial MVP will not attempt to provide:
 
 - Comprehensive coverage of every profession.
+- Automated resume upload and parsing.
 - Guaranteed employment or hiring predictions.
-- Automatic integration with every job platform.
+- Automatic integration with external job platforms.
 - A separately developed native mobile application.
 - Claims of AI accuracy that have not been experimentally validated.
 
@@ -91,17 +92,17 @@ Unless the requirements analysis justifies otherwise, the initial MVP will not a
 
 ## 7. Technology Stack
 
-The final technology stack will be selected after a documented comparison of alternatives.
+Selected stack documented in [docs/05-technology-comparison.md](docs/05-technology-comparison.md):
 
-The comparison will consider:
+- **Frontend:** React + TypeScript + Vite + Tailwind CSS
+- **Backend:** Python + FastAPI
+- **Database:** PostgreSQL (local for testing; Supabase Managed PostgreSQL option for hosting)
+- **ORM / Migrations:** SQLAlchemy + Alembic (conditional on team adoption during Sprint 2)
+- **Skill-Gap Analysis:** Python rules-based calculation
+- **Testing:** Pytest
+- **Version Control & Task Tracking:** GitHub + YouTrack
 
-- Frontend framework.
-- Backend platform and API design.
-- Database technology.
-- Skill gap analysis and recommendation methods.
-- Testing, maintainability, security, and deployment requirements.
-
-Specific technologies will be documented in the technology comparison and updated here after the team approves its architectural decisions.
+The stack is approved; application implementation is scheduled for Sprints 2–3.
 
 ---
 
@@ -109,9 +110,9 @@ Specific technologies will be documented in the technology comparison and update
 
 | Team Member | Academic Group | Main Responsibilities |
 |---|---|---|
-| Bekzat Duisenbek Daniyaruly | SE-2417 | Technical coordination, repository, proposal, architecture, and integration |
-| Kuanysh Asaubaev | SE-2409 | Literature review, existing-system comparison, and technology comparison |
-| Asylbek Agabekuly | SE-2422 | User research, requirements, UX prototype, and evaluation support |
+| Bekzat Duisenbek Daniyaruly | SE-2417 | Technical coordination, repository, architecture, backend API, database, auth, CI/CD, and integration |
+| Kuanysh Asaubaev | SE-2409 | Literature review, system/technology comparisons, benchmark role data, gap-calculation core, and evaluation analysis |
+| Asylbek Agabekuly | SE-2422 | User research, requirements, UX prototype, React/TS frontend, and usability testing |
 
 Responsibilities may be adjusted by mutual agreement. Each member is expected to contribute identifiable work through their own Git account.
 
@@ -133,45 +134,64 @@ intelligent-skill-gap-analysis/
 │   ├── 05-technology-comparison.md
 │   ├── 06-requirements-specification.md
 │   ├── 07-architecture/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   ├── system-context.md
+│   │   ├── use-case.md
+│   │   ├── component-diagram.md
+│   │   ├── database-schema.md
+│   │   └── openapi.yaml
 │   ├── 08-verification-and-evaluation.md
 │   ├── 09-risk-register.md
-│   └── 10-supervisor-feedback.md
+│   ├── 10-supervisor-feedback.md
+│   └── survey-responses.csv
 ├── diagrams/
-│   └── README.md
+│   ├── README.md
+│   ├── src/
+│   └── exports/
 ├── prototype/
-│   └── README.md
+│   ├── README.md
+│   └── index.html
+├── src/                        # React + TypeScript + Vite client (mock data)
+│   ├── components/
+│   └── domain/                 # Pure gap engine + analysisEngine.test.ts
 ├── tests/
 │   └── README.md
 └── config/
     └── .env.example
 ```
 
-- `docs/` — proposal, research, comparisons, requirements, evaluation, risks, and supervisor feedback.
-- `diagrams/` — editable architecture diagrams and readable exports.
-- `prototype/` — prototype documentation and design references.
-- `tests/` — testing documentation and, when available, automated tests.
+- `docs/` — proposal, research, comparisons, requirements, architecture specs (`database-schema.md`, `openapi.yaml`), evaluation, risks, supervisor log, and anonymized survey data.
+- `diagrams/` — editable Mermaid diagrams (`src/`) and SVG exports (`exports/`).
+- `prototype/` — standalone clickable HTML prototype and interaction notes.
+- `src/` — initial React + TypeScript + Vite frontend client and pure domain gap engine (`analysisEngine.test.ts`) running on local benchmark fixtures.
+- `tests/` — testing documentation and future backend/integration tests.
 - `config/` — safe configuration examples without credentials.
 
 ---
 
 ## 10. Project Management
 
-The team uses GitHub for version control and project documentation and YouTrack for task assignment, priorities, deadlines, and progress tracking.
+The team uses GitHub for version control and project documentation and YouTrack for task assignment, priorities, estimates, and progress tracking.
 
-Work is organized iteratively. Tasks are assigned to individual team members, and meaningful changes are linked to the corresponding tasks through branches, commits, and pull requests where appropriate.
+Work is linked to YouTrack issues (`CL-*`) via branch names (`CL-XX-short-name`), commits, and pull requests.
 
-**YouTrack project:** [Add the project URL]
+- **YouTrack project:** [https://duesenbek.youtrack.cloud/projects/CL/issues](https://duesenbek.youtrack.cloud/projects/CL/issues)
+- **Agile board:** [Разработка проекта CareerLens](https://duesenbek.youtrack.cloud/agiles/204-1/218-1)
 
 ---
 
 ## 11. Current Development Status
 
-**Stage:** Initial project setup, analysis, and design.
+**Stage (23 December 2026):** Stage 1 documentation complete (`CL-1`–`CL-11`, tag `prob-period-1`); Sprint 1 backend design tasks `CL-14` (ERD/SQL schema) and `CL-15` (OpenAPI 3.1 contract) merged to `main` (`2c0a9df`).
 
-The GitHub repository and initial project-management workspace have been created. The team is preparing the project proposal, literature review, system and technology comparisons, initial requirements, architecture diagrams, prototype materials, and evaluation plan.
+**Working in `main` right now:**
+- Initial **React + TypeScript + Vite** client in `src/` with local role fixtures (`Junior Flutter Developer`, `Junior Backend Developer`), deterministic gap calculation, topological roadmap ordering, and Markdown export (`8abae88`).
+- Unit tests for the TypeScript analysis engine (`src/domain/analysisEngine.test.ts`).
+- Standalone HTML prototype (`prototype/index.html`).
 
-The application implementation has not yet been established as complete. Completed deliverables and implementation status will be updated as work progresses.
+**Not implemented yet:**
+- Python/FastAPI backend service, PostgreSQL migrations/seed, JWT auth, and API integration (scheduled for Sprint 2: `CL-19`–`CL-25`).
+- Remaining Sprint 1 items: `CL-12` (this README/scope sync), `CL-13` (supervisor log), `CL-16` (curated role profiles), `CL-17` (gap-algorithm spec), `CL-18` (UI component spec).
 
 ---
 
@@ -195,9 +215,10 @@ Testing instructions, dependencies, configuration requirements, and expected res
 ## 14. Project Links
 
 - **GitHub Repository:** [https://github.com/duesenbek/intelligent-skill-gap-analysis](https://github.com/duesenbek/intelligent-skill-gap-analysis)
-- **YouTrack:** Add the project URL.
-- **Prototype:** To be added.
-- **Project Documentation:** Available in the `docs/` directory.
+- **YouTrack Project:** [https://duesenbek.youtrack.cloud/projects/CL/issues](https://duesenbek.youtrack.cloud/projects/CL/issues)
+- **YouTrack Agile Board:** [https://duesenbek.youtrack.cloud/agiles/204-1/218-1](https://duesenbek.youtrack.cloud/agiles/204-1/218-1)
+- **Interactive Prototype:** [prototype/index.html](prototype/index.html)
+- **Project Documentation:** Available in the [docs/](docs/) directory.
 
 ---
 
