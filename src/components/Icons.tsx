@@ -16,14 +16,15 @@ const baseProps: IconProps = {
 
 export function BrandMarkIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 32 32" width={28} height={28} fill="none" aria-hidden="true" {...props}>
-      <rect width="32" height="32" rx="7" fill="#11151F" />
-      <circle cx="16" cy="16" r="10" stroke="#F8FAFC" strokeWidth="1.5" />
-      <path d="M11.2 8.2L19.1 12.8" stroke="#F8FAFC" strokeWidth="1.35" strokeLinecap="round" />
-      <path d="M23.8 11.2L19.2 19.1" stroke="#F8FAFC" strokeWidth="1.35" strokeLinecap="round" />
-      <path d="M20.8 23.8L12.9 19.2" stroke="#F8FAFC" strokeWidth="1.35" strokeLinecap="round" />
-      <path d="M8.2 20.8L12.8 12.9" stroke="#F8FAFC" strokeWidth="1.35" strokeLinecap="round" />
-      <circle cx="16" cy="16" r="3.4" stroke="#2563EB" strokeWidth="1.8" />
+    <svg viewBox="0 0 64 64" width={28} height={28} fill="none" aria-hidden="true" {...props}>
+      <rect width="64" height="64" rx="15" fill="#0F172A" />
+      <circle cx="32" cy="32" r="22" stroke="#F8FAFC" strokeWidth="2.6" />
+      <line x1="32" y1="6.5" x2="32" y2="13.5" stroke="#F8FAFC" strokeWidth="2.6" />
+      <line x1="32" y1="50.5" x2="32" y2="57.5" stroke="#F8FAFC" strokeWidth="2.6" />
+      <line x1="6.5" y1="32" x2="13.5" y2="32" stroke="#F8FAFC" strokeWidth="2.6" />
+      <line x1="50.5" y1="32" x2="57.5" y2="32" stroke="#F8FAFC" strokeWidth="2.6" />
+      <polygon points="20,44 20,36 28,36 28,28 36,28 36,35 27,44" fill="#F8FAFC" />
+      <polygon points="36,20 44,20 44,27 36,35" fill="#2563EB" />
     </svg>
   );
 }

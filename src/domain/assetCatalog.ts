@@ -1,4 +1,4 @@
-import appIconImg from '../assets/images/careerlens_app_icon_1798033098874.jpg';
+import appIconImg from '../assets/images/careerlens_icon_v2_1798033804155.jpg';
 import skillBlocksImg from '../assets/images/shape_skill_blocks_1798033102152.jpg';
 import roadmapTracksImg from '../assets/images/shape_roadmap_tracks_1798033099748.jpg';
 import calibrationDialImg from '../assets/images/shape_calibration_dial_1798033099924.jpg';
@@ -64,7 +64,7 @@ export const STUDIO_ASSETS: ReadonlyArray<StudioAssetItem> = [
 export const VECTOR_ASSETS: ReadonlyArray<VectorAssetItem> = [
   {
     id: 'brand-mark-svg',
-    name: 'Aperture Symbol Mark',
+    name: 'Calibrated Progression Mark',
     category: 'Brand Mark',
     path: '/assets/brand/careerlens-mark.svg',
     filename: 'careerlens-mark.svg',

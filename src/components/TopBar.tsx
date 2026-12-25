@@ -13,7 +13,6 @@ const SECTION_LABELS: Record<WorkspaceSection, string> = {
   skills: 'Skill Matrix',
   audit: 'Gap Audit',
   roadmap: 'Study Roadmap',
-  assets: 'Brand & Asset Kit',
 };
 
 const ACTION_CONFIG: Record<
@@ -24,7 +23,6 @@ const ACTION_CONFIG: Record<
   skills: { label: 'View Gap Audit', icon: 'arrow' },
   audit: { label: 'Open Study Roadmap', icon: 'arrow' },
   roadmap: { label: 'Download Markdown', icon: 'download' },
-  assets: { label: 'Download Tokens JSON', icon: 'download' },
 };
 
 export function TopBar({
