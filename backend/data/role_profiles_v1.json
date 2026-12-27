@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0",
+  "data_status": "development_baseline_pending_empirical_vacancy_sampling",
+  "notes": "Aligned with backend/app/seed.py slugs and DAG edges. Vacancy counts and weights are development placeholder estimates carried over from seed.py, NOT empirical market survey results; real local/international vacancy sampling is scheduled for Weeks 5-6.",
+  "skills": [
+    {
+      "slug": "python-fundamentals",
+      "name": "Python Fundamentals & Typing",
+      "category": "Language",
+      "description": "Core Python 3.11+ syntax, type hints, data structures, and virtual environments.",
+      "aliases": ["python", "python 3", "py", "python typing", "type hints"],
+      "esco_hint": "python (computer programming)",
+      "rubric": {
+        "1": "Reads basic syntax; writes short scripts with guidance.",
+        "2": "Uses functions, lists/dicts, and virtual environments independently.",
+        "3": "Uses OOP, dataclasses, type hints, exceptions, and modular packages.",
+        "4": "Applies profiling, async I/O, clean design, and strict static typing.",
+        "5": "Designs reusable libraries and mentors peers on Python internals."
+      },
+      "resources": [
+        {
+          "title": "Python Official Typing Reference",
+          "url": "https://docs.python.org/3/library/typing.html",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 10.0,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "sql-postgresql",
+      "name": "PostgreSQL Schema Design & SQL",
+      "category": "Database",
+      "description": "Relational modeling, joins, transactions, constraints, and indexing in PostgreSQL.",
+      "aliases": ["sql", "postgres", "postgresql", "rdbms", "relational databases", "pg"],
+      "esco_hint": "use structured query language",
+      "rubric": {
+        "1": "Writes basic SELECT/INSERT queries.",
+        "2": "Uses JOINs, GROUP BY, primary/foreign keys, and simple migrations.",
+        "3": "Designs normalized schemas, CHECK constraints, indexes, and transactions.",
+        "4": "Tunes query plans (EXPLAIN), handles concurrency, triggers, and isolation.",
+        "5": "Architects high-availability, partitioned relational schemas."
+      },
+      "resources": [
+        {
+          "title": "PostgreSQL 16 Documentation: Constraints & Indexes",
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 9.0,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "fastapi-rest-apis",
+      "name": "FastAPI & REST API Design",
+      "category": "Backend",
+      "description": "Building typed REST endpoints, Pydantic validation, status codes, and OpenAPI contracts.",
+      "aliases": ["fastapi", "rest", "rest api", "rest apis", "openapi", "pydantic", "http api"],
+      "esco_hint": "develop software APIs",
+      "rubric": {
+        "1": "Understands HTTP methods and status codes conceptually.",
+        "2": "Builds simple GET/POST endpoints returning JSON.",
+        "3": "Implements Pydantic validation, dependency injection, auth, and OpenAPI specs.",
+        "4": "Designs versioned, error-consistent APIs with clean service layering.",
+        "5": "Leads API gateway architecture, SLOs, and security reviews."
+      },
+      "resources": [
+        {
+          "title": "FastAPI Official User Guide",
+          "url": "https://fastapi.tiangolo.com/tutorial/",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 10.0,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "automated-testing-pytest",
+      "name": "Automated Testing with Pytest",
+      "category": "Testing",
+      "description": "Unit and integration testing using pytest fixtures and HTTP test clients.",
+      "aliases": ["pytest", "unit testing", "automated testing", "integration tests", "tdd"],
+      "esco_hint": "execute software tests",
+      "rubric": {
+        "1": "Runs existing test suites and reads assertions.",
+        "2": "Writes basic unit tests for pure functions.",
+        "3": "Uses fixtures, parametrization, mocking, TestClient, and coverage reports.",
+        "4": "Designs repeatable CI test pyramids and boundary/fault-injection tests.",
+        "5": "Establishes org-wide testing strategy and property-based verification."
+      },
+      "resources": [
+        {
+          "title": "Pytest Fixtures & Parametrized Testing Guide",
+          "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 7.5,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "docker-basics",
+      "name": "Docker & Local Containers",
+      "category": "DevOps",
+      "description": "Containerizing services with Dockerfiles and docker-compose.",
+      "aliases": ["docker", "docker-compose", "docker compose", "containers", "containerization"],
+      "esco_hint": "deploy software",
+      "rubric": {
+        "1": "Runs pre-built images with docker run.",
+        "2": "Writes basic Dockerfiles and docker-compose.yml for local stacks.",
+        "3": "Optimizes multi-stage builds, health checks, volumes, and env config.",
+        "4": "Hardens non-root containers and integrates builds in CI/CD pipelines.",
+        "5": "Designs production container orchestration and observability."
+      },
+      "resources": [
+        {
+          "title": "Docker Compose & Multi-Stage Builds",
+          "url": "https://docs.docker.com/build/building/multi-stage/",
+          "resource_type": "documentation",
+          "target_min_level": 1,
+          "target_max_level": 3,
+          "estimated_hours": 6.0,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "git-workflow",
+      "name": "Git Version Control & Pull Requests",
+      "category": "Workflow",
+      "description": "Feature branching, rebasing, conflict resolution, and code review workflow.",
+      "aliases": ["git", "github", "version control", "pull requests", "pr review", "gitlab"],
+      "esco_hint": "manage software version control",
+      "rubric": {
+        "1": "Clones repos and pushes commits to main.",
+        "2": "Uses feature branches, commits cleanly, and opens pull requests.",
+        "3": "Resolves merge conflicts, reviews PRs, uses tags, and keeps clean history.",
+        "4": "Maintains branching strategy, release tags, and CI branch protections.",
+        "5": "Defines monorepo/multi-repo workflows and release governance."
+      },
+      "resources": [
+        {
+          "title": "Pro Git Official Documentation",
+          "url": "https://git-scm.com/doc",
+          "resource_type": "documentation",
+          "target_min_level": 1,
+          "target_max_level": 3,
+          "estimated_hours": 4.5,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "dart-fundamentals",
+      "name": "Dart Language & OOP Fundamentals",
+      "category": "Language",
+      "description": "Null safety, generics, classes, mixins, and collections in Dart.",
+      "aliases": ["dart", "dart language", "dart oop", "null safety"],
+      "esco_hint": "Dart (computer programming)",
+      "rubric": {
+        "1": "Reads basic Dart syntax and types.",
+        "2": "Uses classes, collections, and sound null safety.",
+        "3": "Applies generics, mixins, extensions, and clean immutable models.",
+        "4": "Optimizes memory/isolates and writes idiomatic shared Dart packages.",
+        "5": "Leads language tooling, codegen, and architecture standards."
+      },
+      "resources": [
+        {
+          "title": "Dart Language Tour",
+          "url": "https://dart.dev/language",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 9.0,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "async-dart-streams",
+      "name": "Asynchronous Dart (Futures & Streams)",
+      "category": "Language",
+      "description": "Handling async/await, Futures, Stream controllers, and error propagation in Dart.",
+      "aliases": ["dart async", "futures", "streams", "async await dart", "flutter async"],
+      "esco_hint": "Dart (computer programming)",
+      "rubric": {
+        "1": "Recognizes async/await syntax in examples.",
+        "2": "Writes basic Future functions with try/catch.",
+        "3": "Composes Futures, StreamControllers, cancellation, and error propagation.",
+        "4": "Handles backpressure, isolates, and complex reactive stream pipelines.",
+        "5": "Architects concurrent reactive runtime layers."
+      },
+      "resources": [
+        {
+          "title": "Dart Asynchronous Programming Guide",
+          "url": "https://dart.dev/libraries/async/async-await",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 8.0,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "flutter-widgets-layout",
+      "name": "Flutter Widget Tree & Layout",
+      "category": "Mobile UI",
+      "description": "Composing stateless/stateful widgets, constraints, responsive layouts, and navigation.",
+      "aliases": ["flutter", "flutter ui", "flutter widgets", "widgets", "responsive layout flutter"],
+      "esco_hint": "Flutter",
+      "rubric": {
+        "1": "Builds static screens from starter templates.",
+        "2": "Uses Row/Column/Stack, ListView, and basic navigation.",
+        "3": "Understands layout constraints, responsive UI, theming, and custom widgets.",
+        "4": "Optimizes rebuild performance, accessibility, and adaptive layouts.",
+        "5": "Designs shared multi-platform design systems and custom render objects."
+      },
+      "resources": [
+        {
+          "title": "Flutter Official Layout Guide",
+          "url": "https://docs.flutter.dev/ui/layout",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 10.0,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "flutter-state-management",
+      "name": "Flutter State Management",
+      "category": "Architecture",
+      "description": "Managing predictable UI state with Provider, Riverpod, or Bloc patterns.",
+      "aliases": ["bloc", "flutter bloc", "riverpod", "provider", "state management", "cubit"],
+      "esco_hint": "Flutter",
+      "rubric": {
+        "1": "Uses setState in a single widget.",
+        "2": "Shares simple state via InheritedWidget or Provider.",
+        "3": "Implements unidirectional state flow with Riverpod or Bloc and tests it.",
+        "4": "Structures multi-feature async state with caching and side-effect isolation.",
+        "5": "Defines scalable state architecture across large mobile teams."
+      },
+      "resources": [
+        {
+          "title": "Flutter State Management Approaches",
+          "url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 11.0,
+          "is_free": true
+        }
+      ]
+    },
+    {
+      "slug": "flutter-rest-networking",
+      "name": "Flutter REST Networking & Serialization",
+      "category": "Networking",
+      "description": "Consuming HTTP APIs, JSON serialization, error states, and retry handling.",
+      "aliases": ["dio", "http client flutter", "json serialization", "flutter api", "rest networking"],
+      "esco_hint": "Flutter",
+      "rubric": {
+        "1": "Reads sample HTTP GET snippets.",
+        "2": "Fetches JSON and parses simple maps into models.",
+        "3": "Uses typed DTOs, interceptors, error handling, timeouts, and loading states.",
+        "4": "Implements auth token refresh, offline caching, and retry backoff.",
+        "5": "Architects resilient mobile sync and network telemetry layers."
+      },
+      "resources": [
+        {
+          "title": "Flutter Networking Cookbook",
+          "url": "https://docs.flutter.dev/cookbook/networking/fetch-data",
+          "resource_type": "documentation",
+          "target_min_level": 2,
+          "target_max_level": 4,
+          "estimated_hours": 7.5,
+          "is_free": true
+        }
+      ]
+    }
+  ],
+  "prerequisites": [
+    { "skill_slug": "fastapi-rest-apis", "prerequisite_skill_slug": "python-fundamentals" },
+    { "skill_slug": "fastapi-rest-apis", "prerequisite_skill_slug": "sql-postgresql" },
+    { "skill_slug": "automated-testing-pytest", "prerequisite_skill_slug": "python-fundamentals" },
+    { "skill_slug": "docker-basics", "prerequisite_skill_slug": "git-workflow" },
+    { "skill_slug": "async-dart-streams", "prerequisite_skill_slug": "dart-fundamentals" },
+    { "skill_slug": "flutter-widgets-layout", "prerequisite_skill_slug": "dart-fundamentals" },
+    { "skill_slug": "flutter-state-management", "prerequisite_skill_slug": "flutter-widgets-layout" },
+    { "skill_slug": "flutter-rest-networking", "prerequisite_skill_slug": "async-dart-streams" }
+  ],
+  "role_profiles": [
+    {
+      "slug": "junior-backend-developer",
+      "version": 1,
+      "title": "Junior Backend Developer",
+      "description": "Entry-level backend engineering profile covering Python, PostgreSQL, FastAPI, testing, Docker, and Git (aligned with backend/app/seed.py).",
+      "seniority": "junior",
+      "status": "draft",
+      "requirements": [
+        {
+          "skill_slug": "python-fundamentals",
+          "required_level": 4,
+          "importance_weight": 0.95,
+          "vacancy_sample_size": 45,
+          "vacancy_hit_count": 43,
+          "estimated_hours_per_level": 10.0
+        },
+        {
+          "skill_slug": "sql-postgresql",
+          "required_level": 3,
+          "importance_weight": 0.90,
+          "vacancy_sample_size": 45,
+          "vacancy_hit_count": 40,
+          "estimated_hours_per_level": 9.0
+        },
+        {
+          "skill_slug": "fastapi-rest-apis",
+          "required_level": 3,
+          "importance_weight": 0.92,
+          "vacancy_sample_size": 45,
+          "vacancy_hit_count": 39,
+          "estimated_hours_per_level": 10.0
+        },
+        {
+          "skill_slug": "automated-testing-pytest",
+          "required_level": 3,
+          "importance_weight": 0.78,
+          "vacancy_sample_size": 45,
+          "vacancy_hit_count": 31,
+          "estimated_hours_per_level": 7.5
+        },
+        {
+          "skill_slug": "docker-basics",
+          "required_level": 2,
+          "importance_weight": 0.72,
+          "vacancy_sample_size": 45,
+          "vacancy_hit_count": 29,
+          "estimated_hours_per_level": 6.0
+        },
+        {
+          "skill_slug": "git-workflow",
+          "required_level": 3,
+          "importance_weight": 0.85,
+          "vacancy_sample_size": 45,
+          "vacancy_hit_count": 42,
+          "estimated_hours_per_level": 4.5
+        }
+      ]
+    },
+    {
+      "slug": "junior-flutter-developer",
+      "version": 1,
+      "title": "Junior Flutter Developer",
+      "description": "Entry-level cross-platform mobile profile covering Dart, async streams, Flutter layouts, state management, networking, and Git (aligned with backend/app/seed.py).",
+      "seniority": "junior",
+      "status": "draft",
+      "requirements": [
+        {
+          "skill_slug": "dart-fundamentals",
+          "required_level": 4,
+          "importance_weight": 0.95,
+          "vacancy_sample_size": 40,
+          "vacancy_hit_count": 39,
+          "estimated_hours_per_level": 9.0
+        },
+        {
+          "skill_slug": "async-dart-streams",
+          "required_level": 3,
+          "importance_weight": 0.88,
+          "vacancy_sample_size": 40,
+          "vacancy_hit_count": 35,
+          "estimated_hours_per_level": 8.0
+        },
+        {
+          "skill_slug": "flutter-widgets-layout",
+          "required_level": 4,
+          "importance_weight": 0.94,
+          "vacancy_sample_size": 40,
+          "vacancy_hit_count": 38,
+          "estimated_hours_per_level": 10.0
+        },
+        {
+          "skill_slug": "flutter-state-management",
+          "required_level": 3,
+          "importance_weight": 0.91,
+          "vacancy_sample_size": 40,
+          "vacancy_hit_count": 36,
+          "estimated_hours_per_level": 11.0
+        },
+        {
+          "skill_slug": "flutter-rest-networking",
+          "required_level": 3,
+          "importance_weight": 0.86,
+          "vacancy_sample_size": 40,
+          "vacancy_hit_count": 34,
+          "estimated_hours_per_level": 7.5
+        },
+        {
+          "skill_slug": "git-workflow",
+          "required_level": 3,
+          "importance_weight": 0.80,
+          "vacancy_sample_size": 40,
+          "vacancy_hit_count": 36,
+          "estimated_hours_per_level": 4.5
+        }
+      ]
+    }
+  ]
+}
