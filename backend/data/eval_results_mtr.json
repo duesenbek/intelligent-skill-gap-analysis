@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-27T12:33:33.332307+00:00",
+  "data_status": "synthetic_benchmark_only",
+  "python_version": "3.12.10",
+  "platform": "win32",
+  "evaluation": {
+    "unweighted_gap_v1": {
+      "scoring_method": "unweighted_gap_v1",
+      "data_status": "synthetic_benchmark_only",
+      "profile_count": 12,
+      "total_skill_checks": 72,
+      "overall_gap_agreement": 1.0,
+      "mean_kendall_tau": 1.0,
+      "total_prereq_violations": 0,
+      "mean_self_report_bias": 0.118,
+      "overestimation_count": 5,
+      "underestimation_count": 5
+    },
+    "weighted_gap_v1": {
+      "scoring_method": "weighted_gap_v1",
+      "data_status": "synthetic_benchmark_only",
+      "profile_count": 12,
+      "total_skill_checks": 72,
+      "overall_gap_agreement": 1.0,
+      "mean_kendall_tau": 1.0,
+      "total_prereq_violations": 0,
+      "mean_self_report_bias": 0.118,
+      "overestimation_count": 5,
+      "underestimation_count": 5
+    },
+    "evidence_adjusted_v1": {
+      "scoring_method": "evidence_adjusted_v1",
+      "data_status": "synthetic_benchmark_only",
+      "profile_count": 12,
+      "total_skill_checks": 72,
+      "overall_gap_agreement": 1.0,
+      "mean_kendall_tau": 1.0,
+      "total_prereq_violations": 0,
+      "mean_self_report_bias": 0.118,
+      "overestimation_count": 5,
+      "underestimation_count": 5
+    }
+  },
+  "latency_engine_only_ms": [
+    {
+      "skill_count": 6,
+      "iterations": 200,
+      "concurrency": 1,
+      "median_ms": 0.088,
+      "p95_ms": 0.094,
+      "max_ms": 0.122
+    },
+    {
+      "skill_count": 25,
+      "iterations": 200,
+      "concurrency": 1,
+      "median_ms": 0.311,
+      "p95_ms": 0.323,
+      "max_ms": 0.343
+    },
+    {
+      "skill_count": 100,
+      "iterations": 100,
+      "concurrency": 1,
+      "median_ms": 1.198,
+      "p95_ms": 1.247,
+      "max_ms": 1.874
+    },
+    {
+      "skill_count": 500,
+      "iterations": 30,
+      "concurrency": 1,
+      "median_ms": 6.591,
+      "p95_ms": 6.811,
+      "max_ms": 7.01
+    },
+    {
+      "skill_count": 25,
+      "iterations": 200,
+      "concurrency": 20,
+      "median_ms": 0.318,
+      "p95_ms": 0.468,
+      "max_ms": 39.436
+    }
+  ]
+}

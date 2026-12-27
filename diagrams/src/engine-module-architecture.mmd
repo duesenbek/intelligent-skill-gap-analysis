@@ -1,0 +1,29 @@
+flowchart TB
+    Client["React + TS Web Client (Asylbek / Bekzat)"]
+    API["FastAPI REST API (Bekzat - planned /api/v1/analyses)"]
+    DB[("PostgreSQL 16 / Supabase (Bekzat - CL-14)")]
+
+    subgraph Kuanysh["Kuanysh Asaubaev (SE-2409) — Data & Analysis Engine"]
+        Data["backend/data/role_profiles_v1.json\n(Taxonomy, rubrics, aliases, DAG)"]
+        Loader["engine/loader.py\n(Schema + DAG cycle check)"]
+        Norm["engine/normalizer.py\n(Keyword, alias, Jaccard)"]
+        Analyzer["engine/analyzer.py\n(Gap, priority, Kahn DAG, schedule)"]
+        Eval["engine/evaluation.py\n(Agreement, Kendall tau-b, latency)"]
+        Fixture["backend/data/eval_profiles_synthetic.json\n(12 synthetic benchmark cases)"]
+    end
+
+    Client -->|HTTPS JSON| API
+    API -.->|calls| Analyzer
+    API -.->|resolves aliases| Norm
+    API <--> DB
+    Data --> Loader
+    Loader --> Analyzer
+    Loader --> Norm
+    Fixture --> Eval
+    Eval --> Analyzer
+    Data -.->|seeds| DB
+
+    classDef coded fill:#E8F1FB,stroke:#1F4E79,stroke-width:1.8px,color:#111;
+    classDef teammate fill:#F5F5F5,stroke:#222222,stroke-width:2.6px,color:#111;
+    class Data,Loader,Norm,Analyzer,Eval,Fixture coded;
+    class Client,API,DB teammate;
