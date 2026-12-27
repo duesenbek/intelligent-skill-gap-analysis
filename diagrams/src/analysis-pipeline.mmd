@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor User as Student / API Caller
+    participant Val as Validator (loader/analyzer)
+    participant Norm as SkillNormalizer
+    participant Eng as Gap & Priority Engine
+    participant DAG as Kahn DAG Scheduler
+    participant Out as Rationale & Exporter
+
+    User->>Val: role_profile + ratings + scoring_method + hours_per_week
+    alt Invalid level, is_unknown=true with level, duplicate, bad URL, or cycle
+        Val-->>User: ValidationError / CycleError (no partial result)
+    else Valid input
+        opt Free-text skill input
+            Val->>Norm: raw skill strings
+            Norm-->>Eng: canonical slugs or unmatched
+        end
+        Val->>Eng: validated SkillRatingInput[] + RoleRequirement[]
+        Eng->>Eng: gap = max(0, req - eff_curr), is_unknown -> eff_curr = 0
+        Eng->>Eng: priority = f(gap, weight, evidence_factor)
+        Eng->>Eng: calibration_flag vs verified_level
+        Eng->>DAG: nodes, prerequisite edges, priority heap
+        DAG-->>Out: topological order + scheduled_week (null if gap=0)
+        Out-->>User: AnalysisResult JSON + explainable rationale + Markdown checklist
+    end

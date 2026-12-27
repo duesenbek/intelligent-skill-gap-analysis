@@ -1,0 +1,76 @@
+erDiagram
+    ROLE_PROFILE ||--|{ ROLE_REQUIREMENT : defines
+    SKILL ||--o{ ROLE_REQUIREMENT : required_by
+    SKILL ||--o{ SKILL_PREREQUISITE : depends_on
+    SKILL ||--o{ SKILL_PREREQUISITE : prerequisite_for
+    SKILL ||--o{ LEARNING_RESOURCE : supported_by
+    ROLE_PROFILE ||--o{ ANALYSIS_SESSION : benchmarks
+    ANALYSIS_SESSION ||--|{ SESSION_RATING : records
+    ANALYSIS_SESSION ||--|{ GAP_RESULT : produces
+    SKILL ||--o{ SESSION_RATING : rated_in
+    SKILL ||--o{ GAP_RESULT : evaluated_in
+    SKILL ||--o{ QUIZ_ATTEMPT : verified_in
+
+    ROLE_PROFILE {
+        uuid id PK
+        text slug
+        int version
+        text seniority
+        text status
+    }
+    ROLE_REQUIREMENT {
+        uuid role_profile_id FK
+        uuid skill_id FK
+        smallint required_level
+        numeric importance_weight
+        int vacancy_sample_size
+        int vacancy_hit_count
+        numeric estimated_hours_per_level
+    }
+    SKILL {
+        uuid id PK
+        text slug UK
+        text name
+        text category
+    }
+    SKILL_PREREQUISITE {
+        uuid skill_id FK
+        uuid prerequisite_skill_id FK
+    }
+    LEARNING_RESOURCE {
+        uuid id PK
+        uuid skill_id FK
+        text title
+        text url
+        smallint target_min_level
+        smallint target_max_level
+    }
+    ANALYSIS_SESSION {
+        uuid id PK
+        uuid user_id FK
+        uuid role_profile_id FK
+        text scoring_method
+        numeric hours_per_week
+        numeric readiness_score
+    }
+    SESSION_RATING {
+        uuid session_id FK
+        uuid skill_id FK
+        smallint current_level
+        boolean is_unknown
+        text evidence_type
+    }
+    GAP_RESULT {
+        uuid session_id FK
+        uuid skill_id FK
+        int gap_value
+        numeric priority_score
+        int roadmap_order
+        int scheduled_week
+        text calibration_flag
+    }
+    QUIZ_ATTEMPT {
+        uuid id PK
+        uuid skill_id FK
+        smallint verified_level
+    }
