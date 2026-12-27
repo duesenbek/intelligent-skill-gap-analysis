@@ -1,4 +1,4 @@
-"""End-to-end CLI demo for Kuanysh Asaubayev's CareerLens analysis engine (MTR)."""
+"""End-to-end CLI demo for Kuanysh Asaubaev's CareerLens analysis engine (MTR)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-# AI Use Log — Kuanysh Asaubayev (SE-2409)
+# AI Use Log — Kuanysh Asaubaev (SE-2409)
 
 Project: **CareerLens** (`https://github.com/duesenbek/intelligent-skill-gap-analysis`).
 

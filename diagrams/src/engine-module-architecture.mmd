@@ -3,7 +3,7 @@ flowchart TB
     API["FastAPI REST API (Bekzat - planned /api/v1/analyses)"]
     DB[("PostgreSQL 16 / Supabase (Bekzat - CL-14)")]
 
-    subgraph Kuanysh["Kuanysh Asaubayev (SE-2409) — Data & Analysis Engine"]
+    subgraph Kuanysh["Kuanysh Asaubaev (SE-2409) — Data & Analysis Engine"]
         Data["backend/data/role_profiles_v1.json\n(Taxonomy, rubrics, aliases, DAG)"]
         Loader["engine/loader.py\n(Schema + DAG cycle check)"]
         Norm["engine/normalizer.py\n(Keyword, alias, Jaccard)"]
